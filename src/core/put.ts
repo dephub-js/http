@@ -1,4 +1,4 @@
-import { http, type HttpOptions } from './http.js';
+import { http, type HttpOptions } from './http.ts';
 
 /**
  * Performs an HTTP PUT request to replace or create a resource

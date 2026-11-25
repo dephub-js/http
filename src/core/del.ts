@@ -1,4 +1,4 @@
-import { http, type HttpOptions } from './http.js';
+import { http, type HttpOptions } from './http.ts';
 
 /**
  * Performs an HTTP DELETE request to the specified URL

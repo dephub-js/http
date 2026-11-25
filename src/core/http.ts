@@ -2,13 +2,7 @@
  * Supported HTTP methods for type-safe requests
  */
 export type HttpMethod =
-  | 'DELETE'
-  | 'GET'
-  | 'HEAD'
-  | 'OPTIONS'
-  | 'PATCH'
-  | 'POST'
-  | 'PUT';
+  'DELETE' | 'GET' | 'HEAD' | 'OPTIONS' | 'PATCH' | 'POST' | 'PUT';
 
 /**
  * Enhanced fetch options with timeout, delay, and Next.js support
@@ -136,7 +130,7 @@ export const http = async (
     }
 
     try {
-      const response = await fetch(url, fetchOptions as RequestInit);
+      const response = await fetch(url, fetchOptions);
       clearTimeout(timeoutId);
       return response;
     } catch (error) {
@@ -146,5 +140,5 @@ export const http = async (
   }
 
   // Request without timeout
-  return fetch(url, fetchOptions as RequestInit);
+  return fetch(url, fetchOptions);
 };
