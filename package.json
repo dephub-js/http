@@ -1,7 +1,7 @@
 {
   "name": "@dephub/http",
   "type": "module",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Enhanced HTTP client with timeout, delay, and Next.js support for Node.js and browsers",
   "types": "./dist/index.d.ts",
   "main": "./dist/index.js",

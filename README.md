@@ -61,14 +61,14 @@ const response = await http('https://api.example.com/upload', {
 
 ```bash
 # GET request
-npx @dephub/http get https://api.example.com/data
+http get https://api.example.com/data
 
 # POST with JSON body
-npx @dephub/http post https://api.example.com/users \
+http post https://api.example.com/users \
   --body '{"name": "John", "email": "john@example.com"}'
 
 # GET with headers and save to file
-npx @dephub/http get https://api.example.com/data \
+http get https://api.example.com/data \
   --headers '{"Authorization": "Bearer token"}' \
   --output response.json
 ```
@@ -209,21 +209,21 @@ try {
 
 ```bash
 # Simple GET request
-npx @dephub/http get https://jsonplaceholder.typicode.com/todos/1
+http get https://jsonplaceholder.typicode.com/todos/1
 
 # POST with JSON body
-npx @dephub/http post https://jsonplaceholder.typicode.com/posts \
+http post https://jsonplaceholder.typicode.com/posts \
   --body '{"title": "Hello", "body": "World", "userId": 1}'
 
 # GET with authentication
-npx @dephub/http get https://api.github.com/user \
+http get https://api.github.com/user \
   --headers '{"Authorization": "token YOUR_GITHUB_TOKEN"}'
 
 # Save API response to file
-npx @dephub/http get https://api.example.com/data --output data.json
+http get https://api.example.com/data --output data.json
 
 # Custom request with timeout
-npx @dephub/http request PUT https://api.example.com/resources/123 \
+http request PUT https://api.example.com/resources/123 \
   --body '{"status": "updated"}' \
   --timeout 10000
 ```
