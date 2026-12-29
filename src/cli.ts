@@ -52,9 +52,11 @@ cmd
       } else {
         process.stdout.write(data);
       }
-    } catch (err: any) {
-      logger.error(`Request failed: ${err.message}`);
-      process.exit(1);
+    } catch (err) {
+      if (err instanceof Error) {
+        logger.error(`Request failed: ${err.message}`);
+      }
+      throw err;
     }
   });
 
@@ -100,9 +102,11 @@ cmd
       const response = await post(url, config);
       const data = await response.text();
       process.stdout.write(data);
-    } catch (err: any) {
-      logger.error(`Request failed: ${err.message}`);
-      process.exit(1);
+    } catch (err) {
+      if (err instanceof Error) {
+        logger.error(`Request failed: ${err.message}`);
+      }
+      throw err;
     }
   });
 
@@ -146,9 +150,12 @@ cmd
       const response = await http(url, config);
       const data = await response.text();
       process.stdout.write(data);
-    } catch (err: any) {
-      logger.error(`Request failed: ${err.message}`);
-      process.exit(1);
+    } catch (err) {
+      if (err instanceof CommandError) {
+        logger.error(`Request failed: ${err.message}`);
+      }
+
+      throw err;
     }
   });
 
